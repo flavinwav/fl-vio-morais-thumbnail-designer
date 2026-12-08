@@ -1,0 +1,11 @@
+{
+  "name": "flavio-morais-thumbnails",
+  "private": true,
+  "scripts": {
+    "build": "echo \"static site, nothing to build\"",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
