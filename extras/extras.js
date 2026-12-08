@@ -1,6 +1,6 @@
 /* Adds two sections to the compiled site after React hydration:
    - "Why Creators Trust Me" (typical designers vs. working with me, after #about)
-   - "Before / After" comparison slider (after #work)
+   - "Before / After" comparison sliders (right before #testimonials)
    Texts follow the site's EN/PT toggle (html[lang]).
 
    To use a real "before" image for a pair, put its path in `before`.
@@ -159,12 +159,14 @@
     var ba = document.createElement("section");
     ba.id = "before-after"; ba.className = "section x-section";
     ba.innerHTML = baHTML();
-    work.parentNode.insertBefore(ba, work.nextSibling);
 
     var trust = document.createElement("section");
     trust.id = "trust"; trust.className = "section x-section";
     trust.innerHTML = trustHTML();
     about.parentNode.insertBefore(trust, about.nextSibling);
+    var testimonials = document.getElementById("testimonials");
+    if (testimonials) testimonials.parentNode.insertBefore(ba, testimonials);
+    else trust.parentNode.insertBefore(ba, trust.nextSibling);
 
     ba.querySelectorAll(".x-compare").forEach(setupCompare);
     reveal(ba); reveal(trust);
