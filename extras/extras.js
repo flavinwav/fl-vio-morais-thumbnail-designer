@@ -10,8 +10,8 @@
   "use strict";
 
   var PAIRS = [
-    { before: "", after: "/work/25-1280.webp" },
-    { before: "", after: "/work/11-1280.webp" }
+    { before: "/work/ba/gta-before.webp", after: "/work/ba/gta-after.webp" },
+    { before: "/work/ba/auto-before.webp", after: "/work/ba/auto-after.webp" }
   ];
 
   var T = {
