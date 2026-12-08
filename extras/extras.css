@@ -1,15 +1,12 @@
-/* Extra sections: "Why Creators Trust Me" + Before/After. Clean, Apple-like styling
-   built on the site's own tokens (see _next/static/css/index.*.css). */
+/* Extra sections: "Why Creators Trust Me" + Before/After, styled with the site's own tokens (see _next/static/css/index.*.css). */
 
 .x-section .x-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-bottom:clamp(40px,5vw,72px)}
 .x-section .x-head .lede{margin-inline:auto}
 
 /* Reveal (independent from the React-driven [data-reveal]) */
 @media (prefers-reduced-motion:no-preference){
-  [data-x]{opacity:0;transform:translateY(28px) scale(.985);filter:blur(6px);
-    transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);
-    transition-delay:calc(var(--d,0) * 70ms)}
-  [data-x].x-in{opacity:1;transform:none;filter:none}
+  [data-x]{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
+  [data-x].x-in{opacity:1;transform:none}
 }
 
 /* ---------- Why Creators Trust Me : typical vs. me ---------- */
@@ -41,22 +38,17 @@
 .x-knob{position:absolute;top:50%;left:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;
   background:var(--blue);border:1px solid #8fb2ff99;display:grid;place-items:center;color:#fff;box-shadow:0 10px 30px #0006}
 .x-knob svg{width:22px;height:22px}
-.x-label{position:absolute;top:18px;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-  color:#fff;background:#0000004d;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff2e}
+.x-label{position:absolute;top:16px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--ink-2);background:#10131a;border:1px solid var(--line-2)}
 .x-label.l{left:18px}.x-label.r{right:18px}
 .x-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .x-compare:focus-within{outline:2px solid var(--blue-soft);outline-offset:4px}
 .x-tabs{display:flex;justify-content:center;margin-top:28px}
-.x-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line);background:#ffffff0a;backdrop-filter:blur(14px)}
+.x-seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;border:1px solid var(--line-2);background:#10131a}
 .x-seg button{all:unset;cursor:pointer;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);transition:background .4s var(--ease),color .4s var(--ease)}
 .x-seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
 .x-seg button:focus-visible{outline:2px solid var(--blue-soft);outline-offset:2px}
 .x-note{text-align:center;color:var(--faint);font-size:13px;margin:16px 0 0}
-@media (max-width:640px){.x-compare{border-radius:18px}.x-knob{width:42px;height:42px}.x-label{top:10px;font-size:10px;padding:5px 10px}.x-label.l{left:10px}.x-label.r{right:10px}}
-
-/* ---------- Clean (Apple-like) type, only on subtitles ---------- */
-.lede,[class*="_sub_857kf"]{font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;
-  letter-spacing:-.011em;font-weight:400;-webkit-font-smoothing:antialiased}
+@media (max-width:640px){.x-compare{border-radius:18px}.x-knob{width:42px;height:42px}.x-label{position:absolute;top:16px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--ink-2);background:#10131a;border:1px solid var(--line-2)}.x-label.l{left:10px}.x-label.r{right:10px}}
 
 /* ---------- Footer name: dotted (halftone) effect, same gradient ---------- */
 [class*="_wordmark_1g9oj"] [class*="_name_1g9oj"]{
