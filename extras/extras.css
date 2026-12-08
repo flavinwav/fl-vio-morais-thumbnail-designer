@@ -33,14 +33,14 @@
 .x-compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .x-compare .x-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .x-compare .x-before.x-raw{filter:saturate(.25) contrast(.7) brightness(.85) blur(1.5px)}
-.x-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;transform:translateX(-1px);background:#fff}
+.x-handle{position:absolute;z-index:2;top:0;bottom:0;left:var(--pos);width:2px;transform:translateX(-1px);background:#fff}
 .x-knob{position:absolute;top:50%;left:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;
   background:var(--blue);border:1px solid #8fb2ff99;display:grid;place-items:center;color:#fff;box-shadow:0 0 28px #3d7bff99,0 0 0 4px #3d7bff26;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .35s var(--ease)}
 .x-compare:hover .x-knob{transform:translate(-50%,-50%) scale(1.12);background-color:#3f6ede;box-shadow:0 0 36px #3d7bffcc,0 0 0 6px #3d7bff33}
 .x-knob svg{width:22px;height:22px}
-.x-label{position:absolute;top:16px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--ink-2);background:#10131a;border:1px solid var(--line-2)}
+.x-label{position:absolute;z-index:1;top:16px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--ink-2);background:#10131a;border:1px solid var(--line-2)}
 .x-label.l{left:16px}.x-label.r{right:16px;background:var(--blue);color:#fff;border-color:#8fb2ff99;box-shadow:0 0 20px #3d7bff66}
-.x-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.x-range{position:absolute;z-index:3;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .x-compare:hover{border-color:#8fb2ff99;transform:scale(.98);box-shadow:0 0 0 1px #8fb2ff80,0 16px 40px -18px #3d7bff99}
 .x-compare,.x-compare *{-webkit-tap-highlight-color:transparent}.x-compare:focus,.x-compare:focus-within,.x-range:focus{outline:none}.x-compare:has(.x-range:focus-visible){border-color:#8fb2ff99;box-shadow:0 0 0 1px #8fb2ff80,0 16px 40px -18px #3d7bff99}
 .x-tabs{display:flex;justify-content:center;margin-top:28px}
