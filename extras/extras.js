@@ -173,28 +173,38 @@
     new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
 
-  // Blue buttons: wrap the label so it can roll up on hover. The original text node
-  // stays (React keeps updating it); the copy follows it.
+  // Blue buttons: the label is split into characters that roll up one after another on
+  // hover. The original text node stays in the button (React keeps updating it) but is
+  // visually hidden; the characters are rebuilt whenever its text changes.
+  function buildChars(wrap, text) {
+    var html = "";
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i].replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      html += '<span class="x-ch" aria-hidden="true" style="--i:' + i + '"><span>' + c + "</span><span>" + c + "</span></span>";
+    }
+    wrap.querySelectorAll(".x-ch").forEach(function (n) { n.remove(); });
+    wrap.insertAdjacentHTML("beforeend", html);
+    wrap.setAttribute("data-text", text);
+  }
   function rollButtons() {
     document.querySelectorAll(".btn-primary").forEach(function (btn) {
       btn.childNodes.forEach(function (n) {
         if (n.nodeType !== 3 || !n.nodeValue.trim()) return;
         var wrap = document.createElement("span"); wrap.className = "x-roll";
-        var a = document.createElement("span"); var b = document.createElement("span");
-        b.setAttribute("aria-hidden", "true");
-        btn.insertBefore(wrap, n); a.appendChild(n); wrap.appendChild(a); wrap.appendChild(b);
-        b.textContent = n.nodeValue;
+        var orig = document.createElement("span"); orig.className = "x-orig";
+        btn.insertBefore(wrap, n); orig.appendChild(n); wrap.appendChild(orig);
       });
     });
     document.querySelectorAll(".x-roll").forEach(function (w) {
-      var a = w.firstChild, b = w.lastChild;
-      if (a && b && b.textContent !== a.textContent) b.textContent = a.textContent;
+      var o = w.querySelector(".x-orig"); if (!o) return;
+      var text = o.textContent.trim();
+      if (w.getAttribute("data-text") !== text) buildChars(w, text);
     });
   }
 
   // EN only: "Contract Now" -> "Book a Call" (PT text stays as it is)
   function relabel() {
-    if (lang() === "en") document.querySelectorAll("a.btn, button.btn, .btn .x-roll > span:first-child").forEach(function (el) {
+    if (lang() === "en") document.querySelectorAll("a.btn, button.btn, .btn .x-orig").forEach(function (el) {
       el.childNodes.forEach(function (n) {
         if (n.nodeType === 3 && n.nodeValue.trim() === "Contract Now") n.nodeValue = n.nodeValue.replace("Contract Now", "Book a Call");
       });
