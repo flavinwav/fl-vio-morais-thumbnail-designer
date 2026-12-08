@@ -123,11 +123,11 @@
         function step(ts) {
           if (dragging) return;
           if (!start) start = ts;
-          var k = Math.min(1, (ts - start) / 1600);
-          set(50 + Math.sin(k * Math.PI * 2) * 18 * (1 - k));
+          var k = Math.min(1, (ts - start) / 650);
+          set(50 + Math.sin(k * Math.PI) * 10 * (1 - k));
           if (k < 1) requestAnimationFrame(step);
         }
-        setTimeout(function () { requestAnimationFrame(step); }, 600);
+        setTimeout(function () { requestAnimationFrame(step); }, 200);
       }, { threshold: 0.5 });
       io.observe(box);
     }
