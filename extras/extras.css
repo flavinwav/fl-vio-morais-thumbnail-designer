@@ -20,7 +20,6 @@
 .x-ic svg{width:14px;height:14px}
 .x-col-a li{color:var(--muted)}
 .x-col-a .x-ic{background:#ffffff0d;color:#ff7a7a;border:1px solid #ff7a7a33}
-.x-col-b{border-color:#8fb2ff59;background:radial-gradient(120% 120% at 100% 0%,#3d7bff2e 0%,transparent 60%),linear-gradient(180deg,#ffffff0e 0%,#ffffff04 100%),var(--bg-2);box-shadow:0 0 40px #3d7bff26,inset 0 1px #ffffff14}
 .x-col-b li{color:var(--ink)}
 .x-col-b .x-ic{background:var(--blue);color:#fff;border:1px solid #8fb2ff99}
 @media (max-width:760px){.x-vs{grid-template-columns:minmax(0,1fr)}}
@@ -34,12 +33,12 @@
 .x-compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .x-compare .x-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .x-compare .x-before.x-raw{filter:saturate(.25) contrast(.7) brightness(.85) blur(1.5px)}
-.x-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;transform:translateX(-1px);background:#fff;box-shadow:0 0 20px #0009}
+.x-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;transform:translateX(-1px);background:#cfe0ff;box-shadow:0 0 10px #3d7bff,0 0 24px #3d7bffb3,0 0 48px #3d7bff66}
 .x-knob{position:absolute;top:50%;left:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;
-  background:var(--blue);border:1px solid #8fb2ff99;display:grid;place-items:center;color:#fff;box-shadow:0 10px 30px #0006}
+  background:var(--blue);border:1px solid #8fb2ff99;display:grid;place-items:center;color:#fff;box-shadow:0 0 28px #3d7bff99,0 0 0 4px #3d7bff26}
 .x-knob svg{width:22px;height:22px}
 .x-label{position:absolute;top:16px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--ink-2);background:#10131a;border:1px solid var(--line-2)}
-.x-label.l{left:18px}.x-label.r{right:18px}
+.x-label.l{left:16px}.x-label.r{right:16px;background:var(--blue);color:#fff;border-color:#8fb2ff99;box-shadow:0 0 20px #3d7bff66}
 .x-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .x-compare:focus-within{outline:2px solid var(--blue-soft);outline-offset:4px}
 .x-tabs{display:flex;justify-content:center;margin-top:28px}
@@ -66,3 +65,10 @@
 [class*="_floating_1mvlk"]{align-items:center}
 [class*="_floating_1mvlk"]:before{content:"";flex:none;width:28px;height:28px;margin:0 2px 0 4px;opacity:.85;
   background:center/18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fb2ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 6 6'/%3E%3Cpath d='m4 14 6-6 2-3'/%3E%3Cpath d='M2 5h12'/%3E%3Cpath d='M7 2h1'/%3E%3Cpath d='m22 22-5-10-5 10'/%3E%3Cpath d='M14 18h6'/%3E%3C/svg%3E")}
+
+/* ---------- Blue buttons: text rolls up on hover ---------- */
+.x-roll{position:relative;display:inline-block;overflow:hidden;vertical-align:top;line-height:1.25;height:1.25em}
+.x-roll>span{display:block;transition:transform .45s var(--ease)}
+.x-roll>span+span{position:absolute;left:0;top:100%}
+.btn-primary:hover .x-roll>span,.btn-primary:focus-visible .x-roll>span{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.x-roll>span{transition:none}}

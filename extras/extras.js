@@ -173,14 +173,33 @@
     new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
 
+  // Blue buttons: wrap the label so it can roll up on hover. The original text node
+  // stays (React keeps updating it); the copy follows it.
+  function rollButtons() {
+    document.querySelectorAll(".btn-primary").forEach(function (btn) {
+      btn.childNodes.forEach(function (n) {
+        if (n.nodeType !== 3 || !n.nodeValue.trim()) return;
+        var wrap = document.createElement("span"); wrap.className = "x-roll";
+        var a = document.createElement("span"); var b = document.createElement("span");
+        b.setAttribute("aria-hidden", "true");
+        btn.insertBefore(wrap, n); a.appendChild(n); wrap.appendChild(a); wrap.appendChild(b);
+        b.textContent = n.nodeValue;
+      });
+    });
+    document.querySelectorAll(".x-roll").forEach(function (w) {
+      var a = w.firstChild, b = w.lastChild;
+      if (a && b && b.textContent !== a.textContent) b.textContent = a.textContent;
+    });
+  }
+
   // EN only: "Contract Now" -> "Book a Call" (PT text stays as it is)
   function relabel() {
-    if (lang() !== "en") return;
-    document.querySelectorAll("a.btn, button.btn").forEach(function (el) {
+    if (lang() === "en") document.querySelectorAll("a.btn, button.btn, .btn .x-roll > span:first-child").forEach(function (el) {
       el.childNodes.forEach(function (n) {
         if (n.nodeType === 3 && n.nodeValue.trim() === "Contract Now") n.nodeValue = n.nodeValue.replace("Contract Now", "Book a Call");
       });
     });
+    rollButtons();
   }
   var relabelQueued = false;
   function queueRelabel() {
